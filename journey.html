@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Journey — Lilian & Ellen</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .timeline-wrap { background: var(--cream); }
+    .timeline { position: relative; margin-top: 3.5rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+      top: 0; bottom: 0; width: 1px; background: var(--gold-light);
+    }
+    .tl-item {
+      display: grid; grid-template-columns: 1fr 64px 1fr;
+      align-items: start; margin-bottom: 3.5rem;
+    }
+    .tl-item:nth-child(odd) .tl-content  { grid-column:1; text-align:right; padding-right:2.25rem; }
+    .tl-item:nth-child(odd) .tl-empty    { grid-column:3; }
+    .tl-item:nth-child(even) .tl-content { grid-column:3; text-align:left; padding-left:2.25rem; }
+    .tl-item:nth-child(even) .tl-empty   { grid-column:1; }
+    .tl-dot {
+      grid-column:2; justify-self:center; margin-top:0.5rem;
+      width:16px; height:16px; border-radius:50%;
+      background:var(--gold); border:3px solid var(--cream);
+      box-shadow: 0 0 0 1px var(--gold-light);
+      flex-shrink:0;
+    }
+    .tl-dot.key {
+      width:22px; height:22px;
+      background:var(--terracotta); border-color:var(--cream);
+      box-shadow: 0 0 0 1px var(--terracotta);
+    }
+    .tl-month {
+      font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase;
+      color:var(--gold); margin-bottom:0.3rem;
+    }
+    .tl-title {
+      font-family:'Playfair Display',serif; font-size:1.08rem;
+      color:var(--brown); margin-bottom:0.45rem; line-height:1.3;
+    }
+    .tl-desc { font-size:0.88rem; color:var(--brown-light); line-height:1.75; }
+    .tl-tag {
+      display:inline-block; margin-top:0.65rem;
+      font-size:0.63rem; letter-spacing:0.13em; text-transform:uppercase;
+      color:var(--terracotta); border:1px solid var(--terracotta);
+      padding:2px 9px; border-radius:20px;
+    }
+    .tl-tag.gold-tag {
+      color:var(--gold); border-color:var(--gold);
+    }
+
+    @media(max-width:768px){
+      .timeline::before { left:20px; }
+      .tl-item { grid-template-columns:40px 1fr; }
+      .tl-item:nth-child(odd) .tl-content,
+      .tl-item:nth-child(even) .tl-content { grid-column:2; text-align:left; padding:0 0 0 1.25rem; }
+      .tl-dot { grid-column:1; }
+      .tl-empty { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Lilian & Ellen</a>
+  <button class="nav-toggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="our-story.html">Our Story</a></li>
+    <li><a href="journey.html">Journey</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="proud.html">Proud of Us</a></li>
+    <li><a href="bucket-list.html">Bucket List</a></li>
+    <li><a href="letter.html">Letter</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg">journey</div>
+  <div class="page-hero-content">
+    <p class="page-eyebrow fade-up fade-up-1">Chapter 02</p>
+    <h1 class="page-title fade-up fade-up-2">Our <em>Journey.</em></h1>
+    <p class="page-subtitle fade-up fade-up-3">Every chapter — from the haunted house to graduation day and beyond.</p>
+  </div>
+</div>
+
+<section class="timeline-wrap">
+  <div class="container">
+    <p class="section-label">timeline</p>
+    <h2 class="section-title">Every chapter<br><em>we lived together.</em></h2>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-content">
+          <p class="tl-month">August 2023</p>
+          <h3 class="tl-title">The Facebook post</h3>
+          <p class="tl-desc">Lilian posted looking for a roommate. Many people replied. Something about Ellen — her warmth, her beauty, her spirit — just stood out. Lilian picked her. That decision changed everything.</p>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-empty"></div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <p class="tl-month">August 2023</p>
+          <h3 class="tl-title">Move-in day</h3>
+          <p class="tl-desc">Two strangers. One flat. Both broke — but they pooled what little they had to buy food. That small act of sharing was the very first act of us.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-content">
+          <p class="tl-month">A few weeks in</p>
+          <h3 class="tl-title">Same village. Same roots.</h3>
+          <p class="tl-desc">They discovered they came from the same home village. Out of an entire city — they had found each other. That's not coincidence. That's something written long before that Facebook post.</p>
+          <span class="tl-tag gold-tag">full circle moment</span>
+        </div>
+        <div class="tl-dot key"></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-empty"></div>
+        <div class="tl-dot key"></div>
+        <div class="tl-content">
+          <p class="tl-month">End of September 2023</p>
+          <h3 class="tl-title">The haunted house escape</h3>
+          <p class="tl-desc">Ellen decided she was not staying one more night in that haunted house. But she made one thing crystal clear before packing a single bag: "Girl, I am not leaving you behind." They moved together.</p>
+          <span class="tl-tag">loyalty confirmed ✓</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-content">
+          <p class="tl-month">October 2023</p>
+          <h3 class="tl-title">Empty stomachs, full hearts</h3>
+          <p class="tl-desc">New home. No food money. No transport money. They walked to school every day. Ate once a week at a friend's place. And somehow — they were always happy. Always laughing. Always safe. These were the best hard times.</p>
+          <span class="tl-tag gold-tag">the best hard times</span>
+        </div>
+        <div class="tl-dot key"></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-empty"></div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <p class="tl-month">December 2023</p>
+          <h3 class="tl-title">Home for the holidays — together</h3>
+          <p class="tl-desc">They travelled back to their home village together for the festive season. Went out together. Lilian had the most fun she'd ever had in her life. Ellen has a way of making everything feel like the very first time.</p>
+          <span class="tl-tag">best december yet</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-content">
+          <p class="tl-month">February 2024</p>
+          <h3 class="tl-title">Ellen gives love another chance</h3>
+          <p class="tl-desc">She opened her heart again — and she was radiant. She still is. Watching your best friend be that happy is one of life's greatest privileges. She deserved every bit of it.</p>
+          <span class="tl-tag gold-tag">she deserved it</span>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-empty"></div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <p class="tl-month">April 2024</p>
+          <h3 class="tl-title">She moved out. The bond didn't.</h3>
+          <p class="tl-desc">Ellen moved in with the love of her life. Lilian feared things would change. They didn't. Sleepovers. Visits. Late-night calls. The exact same friendship — just across different addresses.</p>
+          <span class="tl-tag">unbreakable</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-content">
+          <p class="tl-month">A day that mattered</p>
+          <h3 class="tl-title">Ellen attended dad's tombstone unveiling</h3>
+          <p class="tl-desc">She showed up. No hesitation. No questions asked. She was just there. Not every friend becomes family — Ellen did. And this was the moment that proved it beyond any doubt.</p>
+          <span class="tl-tag gold-tag">family</span>
+        </div>
+        <div class="tl-dot key"></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-empty"></div>
+        <div class="tl-dot key"></div>
+        <div class="tl-content">
+          <p class="tl-month">2024</p>
+          <h3 class="tl-title">Ellen graduates — Registered Nurse</h3>
+          <p class="tl-desc">She did it. The girl who walked to school in October 2023 is now a qualified, Registered Nurse changing lives every day. Lilian had class so she couldn't make the hall — but she came straight after for photos. So proud.</p>
+          <span class="tl-tag gold-tag">so proud 🎓</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-content">
+          <p class="tl-month">Now & always</p>
+          <h3 class="tl-title">Still each other's person</h3>
+          <p class="tl-desc">Happy, sad, angry, scared — she is the one Lilian calls. And Lilian is the one Ellen calls. The breakthroughs are coming. And when they do, they'll laugh over a full table about how they used to sleep on empty stomachs.</p>
+          <span class="tl-tag gold-tag">forever</span>
+        </div>
+        <div class="tl-dot key"></div>
+        <div class="tl-empty"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-logo">Lilian & Ellen</p>
+  <nav class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="our-story.html">Our Story</a>
+    <a href="journey.html">Journey</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="proud.html">Proud of Us</a>
+    <a href="bucket-list.html">Bucket List</a>
+    <a href="letter.html">Letter</a>
+  </nav>
+  <p class="footer-sub">August 2023 — forever · from a Facebook post to a sisterhood</p>
+  <p class="footer-hearts">✦ ✦ ✦</p>
+</footer>
+
+<script src="nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lilian & Ellen</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* HOME SPECIFIC */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #FDF6E8 0%, #F5E6C8 45%, #EDD9A8 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 4rem 2rem;
+    }
+    .hero-bg-word {
+      position: absolute; font-family: 'Playfair Display', serif;
+      font-size: 23vw; font-weight: 600;
+      color: rgba(200,150,62,0.065);
+      white-space: nowrap; user-select: none;
+      top: 50%; transform: translateY(-50%); left: -2vw;
+    }
+    .hero-content { text-align: center; position: relative; z-index: 2; max-width: 640px; }
+    .hero-eyebrow {
+      font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.25rem;
+    }
+    .hero-names {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      line-height: 1.0; color: var(--brown); margin-bottom: 0.25rem;
+    }
+    .hero-names em { font-style: italic; color: var(--gold); }
+    .hero-ampersand {
+      display: block; font-size: 0.6em; color: var(--brown-pale);
+      line-height: 1.2;
+    }
+    .hero-divider {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0.75rem; margin: 1.75rem 0;
+    }
+    .hero-divider-line { width: 56px; height: 1px; background: var(--gold-light); }
+    .hero-divider-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+    .hero-sub {
+      font-size: 1.05rem; font-style: italic; color: var(--brown-light);
+      line-height: 1.75; margin-bottom: 0.75rem;
+    }
+    .hero-date {
+      font-size: 0.73rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 2.5rem;
+    }
+    .hero-cta {
+      display: inline-block; padding: 0.75rem 2rem;
+      border: 1px solid var(--brown); border-radius: 2px;
+      font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--brown); text-decoration: none;
+      transition: background 0.25s, color 0.25s;
+    }
+    .hero-cta:hover { background: var(--brown); color: var(--cream); }
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--brown-pale); animation: float 2.5s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{transform:translate(-50%,0)} 50%{transform:translate(-50%,-7px)} }
+
+    /* INTRO STRIP */
+    .intro-strip {
+      background: var(--brown); padding: 3.5rem 3rem;
+    }
+    .intro-strip-inner {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem;
+      text-align: center;
+    }
+    .intro-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; color: var(--gold-light); margin-bottom: 0.3rem;
+    }
+    .intro-stat-label {
+      font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--brown-pale);
+    }
+
+    /* PAGES GRID */
+    .pages-section { background: var(--warm-white); }
+    .pages-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1.25rem; margin-top: 2.5rem;
+    }
+    .page-card {
+      display: block; text-decoration: none;
+      background: var(--cream); border: 1px solid var(--gold-pale);
+      border-radius: 2px 20px 2px 20px; overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .page-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(100,60,20,0.1);
+    }
+    .page-card-img {
+      height: 130px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 3rem;
+      font-style: italic; letter-spacing: -0.02em;
+    }
+    .page-card-img.c1 { background: linear-gradient(135deg,#F5E6C8,#EDD9A8); color: rgba(107,74,42,0.25); }
+    .page-card-img.c2 { background: linear-gradient(135deg,#EDD9A8,#E8C07A); color: rgba(107,74,42,0.2); }
+    .page-card-img.c3 { background: linear-gradient(135deg,#F0D9C0,#E8C07A); color: rgba(107,74,42,0.25); }
+    .page-card-img.c4 { background: linear-gradient(135deg,#EAD5C0,#D4B896); color: rgba(107,74,42,0.2); }
+    .page-card-img.c5 { background: linear-gradient(135deg,#EDD9A8,#C8963E44); color: rgba(107,74,42,0.25); }
+    .page-card-img.c6 { background: linear-gradient(135deg,#F5E6C8,#F0D5B0); color: rgba(107,74,42,0.2); }
+    .page-card-body { padding: 1.25rem 1.5rem 1.5rem; }
+    .page-card-label {
+      font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.3rem;
+    }
+    .page-card-title {
+      font-family: 'Playfair Display', serif; font-size: 1.05rem;
+      color: var(--brown); margin-bottom: 0.4rem;
+    }
+    .page-card-desc { font-size: 0.83rem; color: var(--brown-light); line-height: 1.65; }
+    .page-card-arrow {
+      display: inline-block; margin-top: 0.75rem;
+      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* BREAKTHROUGH BAND */
+    .breakthrough {
+      background: linear-gradient(160deg, #EDD9A8 0%, #E8C07A 100%);
+      padding: 5rem 3rem; text-align: center;
+    }
+    .breakthrough-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      color: var(--brown); font-style: italic; line-height: 1.55;
+      max-width: 680px; margin: 0 auto 1.25rem; position: relative;
+    }
+    .breakthrough-quote::before {
+      content: '\201C'; font-size: 5rem; color: rgba(107,74,42,0.15);
+      position: absolute; top: -1.5rem; left: -1rem; line-height: 1;
+      font-style: normal;
+    }
+    .breakthrough-attr {
+      font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--brown-light);
+    }
+
+    @media(max-width:768px){
+      .intro-strip-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+      .pages-grid { grid-template-columns: 1fr 1fr; }
+      .breakthrough { padding: 3.5rem 1.25rem; }
+    }
+    @media(max-width:500px){
+      .pages-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Lilian & Ellen</a>
+  <button class="nav-toggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="our-story.html">Our Story</a></li>
+    <li><a href="journey.html">Journey</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="proud.html">Proud of Us</a></li>
+    <li><a href="bucket-list.html">Bucket List</a></li>
+    <li><a href="letter.html">Letter</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-word">sisters</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow fade-up fade-up-1">A friendship that chose itself</p>
+    <h1 class="hero-names fade-up fade-up-2">
+      Lilian
+      <span class="hero-ampersand">&amp;</span>
+      <em>Ellen</em>
+    </h1>
+    <div class="hero-divider fade-up fade-up-3">
+      <div class="hero-divider-line"></div>
+      <div class="hero-divider-dot"></div>
+      <div class="hero-divider-line"></div>
+    </div>
+    <p class="hero-sub fade-up fade-up-3">Started with a Facebook post.<br>Became a sisterhood for life.</p>
+    <p class="hero-date fade-up fade-up-3">August 2023 — forever</p>
+    <a href="our-story.html" class="hero-cta fade-up fade-up-4">Read our story →</a>
+  </div>
+  <p class="scroll-hint">scroll ↓</p>
+</section>
+
+<!-- STATS STRIP -->
+<div class="intro-strip">
+  <div class="intro-strip-inner">
+    <div>
+      <div class="intro-stat-num">Aug '23</div>
+      <div class="intro-stat-label">When it all started</div>
+    </div>
+    <div>
+      <div class="intro-stat-num">1 RN</div>
+      <div class="intro-stat-label">Ellen — Registered Nurse</div>
+    </div>
+    <div>
+      <div class="intro-stat-num">∞</div>
+      <div class="intro-stat-label">Years of friendship ahead</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGES GRID -->
+<section class="pages-section">
+  <div class="container">
+    <p class="section-label">explore</p>
+    <h2 class="section-title">Everything about<br><em>us.</em></h2>
+    <div class="pages-grid">
+
+      <a href="our-story.html" class="page-card">
+        <div class="page-card-img c1">story</div>
+        <div class="page-card-body">
+          <p class="page-card-label">Chapter 01</p>
+          <h3 class="page-card-title">Our Story</h3>
+          <p class="page-card-desc">How a Facebook roommate post became the beginning of a sisterhood.</p>
+          <span class="page-card-arrow">Read →</span>
+        </div>
+      </a>
+
+      <a href="journey.html" class="page-card">
+        <div class="page-card-img c2">time</div>
+        <div class="page-card-body">
+          <p class="page-card-label">Chapter 02</p>
+          <h3 class="page-card-title">Our Journey</h3>
+          <p class="page-card-desc">Every chapter — from the haunted house to graduation day.</p>
+          <span class="page-card-arrow">Explore →</span>
+        </div>
+      </a>
+
+      <a href="gallery.html" class="page-card">
+        <div class="page-card-img c3">mem</div>
+        <div class="page-card-body">
+          <p class="page-card-label">Chapter 03</p>
+          <h3 class="page-card-title">Photo Gallery</h3>
+          <p class="page-card-desc">Our favourite moments, captured and kept forever.</p>
+          <span class="page-card-arrow">View →</span>
+        </div>
+      </a>
+
+      <a href="proud.html" class="page-card">
+        <div class="page-card-img c4">proud</div>
+        <div class="page-card-body">
+          <p class="page-card-label">Chapter 04</p>
+          <h3 class="page-card-title">Proud of Us</h3>
+          <p class="page-card-desc">A Registered Nurse. A degree in progress. Look how far we've come.</p>
+          <span class="page-card-arrow">See more →</span>
+        </div>
+      </a>
+
+      <a href="bucket-list.html" class="page-card">
+        <div class="page-card-img c5">dream</div>
+        <div class="page-card-body">
+          <p class="page-card-label">Chapter 05</p>
+          <h3 class="page-card-title">Bucket List</h3>
+          <p class="page-card-desc">Doja. Nicki. Cardi. Travel. The breakthroughs are coming.</p>
+          <span class="page-card-arrow">See the list →</span>
+        </div>
+      </a>
+
+      <a href="letter.html" class="page-card">
+        <div class="page-card-img c6">love</div>
+        <div class="page-card-body">
+          <p class="page-card-label">Chapter 06</p>
+          <h3 class="page-card-title">Letter to Ellen</h3>
+          <p class="page-card-desc">Everything Lilian has always wanted to say — written down at last.</p>
+          <span class="page-card-arrow">Read the letter →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- BREAKTHROUGH QUOTE -->
+<div class="breakthrough">
+  <p class="breakthrough-quote">We are both waiting for our breakthroughs — so we can tell the world how we used to sleep on empty stomachs.</p>
+  <p class="breakthrough-attr">— Lilian & Ellen · the girls who made it</p>
+</div>
+
+<footer>
+  <p class="footer-logo">Lilian & Ellen</p>
+  <nav class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="our-story.html">Our Story</a>
+    <a href="journey.html">Journey</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="proud.html">Proud of Us</a>
+    <a href="bucket-list.html">Bucket List</a>
+    <a href="letter.html">Letter</a>
+  </nav>
+  <p class="footer-sub">August 2023 — forever · from a Facebook post to a sisterhood</p>
+  <p class="footer-hearts">✦ ✦ ✦</p>
+</footer>
+
+<script src="nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Letter to Ellen — Lilian & Ellen</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .letter-bg {
+      background: linear-gradient(160deg, #F5E6C8 0%, #EDD9A8 50%, #F5E6C8 100%);
+      padding: 5rem 3rem;
+    }
+    .letter-container { max-width: 680px; margin: 0 auto; }
+    .letter-header { text-align: center; margin-bottom: 3rem; }
+
+    .letter-paper {
+      background: var(--warm-white);
+      border-radius: 2px;
+      padding: 4rem;
+      position: relative;
+      box-shadow: 0 8px 60px rgba(100,60,20,0.12), 0 2px 8px rgba(100,60,20,0.06);
+    }
+    .letter-paper::before {
+      content: '';
+      position: absolute; top: 0; left: 3.5rem; right: 3.5rem;
+      height: 1px; background: var(--gold-pale);
+    }
+    .letter-openquote {
+      font-family: 'Playfair Display', serif;
+      font-size: 7rem; color: var(--gold-pale);
+      line-height: 0.8; position: absolute;
+      top: 2rem; left: 2rem;
+      user-select: none; pointer-events: none;
+    }
+    .letter-date {
+      font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 2.5rem; text-align: right;
+    }
+    .letter-greeting {
+      font-family: 'Playfair Display', serif; font-size: 1.4rem;
+      color: var(--brown); margin-bottom: 2rem;
+    }
+    .letter-body p {
+      font-family: 'Lora', serif; font-size: 1.02rem;
+      line-height: 2; color: var(--ink-soft);
+      margin-bottom: 1.5rem;
+    }
+    .letter-body p:last-of-type { margin-bottom: 2.5rem; }
+    .letter-sign-off {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: var(--brown-light); margin-bottom: 0.5rem;
+    }
+    .letter-signature {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 2rem; color: var(--brown);
+    }
+    .letter-signature span { color: var(--gold); }
+    .letter-ps {
+      margin-top: 2rem; padding-top: 1.5rem;
+      border-top: 1px solid var(--gold-pale);
+      font-size: 0.88rem; color: var(--brown-light);
+      font-style: italic; line-height: 1.75;
+    }
+    .letter-ps strong {
+      font-style: normal; font-family: 'Playfair Display', serif;
+      color: var(--brown); font-weight: 400;
+    }
+
+    /* MINI MEMORIES */
+    .memories-strip {
+      margin-top: 3.5rem; display: grid;
+      grid-template-columns: repeat(3,1fr); gap: 1rem;
+    }
+    .memory-note {
+      background: var(--gold-pale); border: 1px solid var(--gold-light);
+      border-radius: 2px; padding: 1.25rem;
+      transform: rotate(-1.2deg);
+      transition: transform 0.3s;
+    }
+    .memory-note:nth-child(even) { transform: rotate(1deg); }
+    .memory-note:hover { transform: rotate(0) scale(1.03); }
+    .memory-note p {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 0.85rem; color: var(--brown); line-height: 1.6;
+    }
+    .memory-note-date {
+      font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--brown-light); margin-top: 0.5rem;
+    }
+
+    @media(max-width:768px){
+      .letter-bg { padding: 3rem 1.25rem; }
+      .letter-paper { padding: 2.5rem 1.75rem; }
+      .letter-openquote { font-size: 5rem; top: 1rem; left: 1rem; }
+      .memories-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Lilian & Ellen</a>
+  <button class="nav-toggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="our-story.html">Our Story</a></li>
+    <li><a href="journey.html">Journey</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="proud.html">Proud of Us</a></li>
+    <li><a href="bucket-list.html">Bucket List</a></li>
+    <li><a href="letter.html">Letter</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg">love</div>
+  <div class="page-hero-content">
+    <p class="page-eyebrow fade-up fade-up-1">Chapter 06</p>
+    <h1 class="page-title fade-up fade-up-2">A Letter to <em>Ellen.</em></h1>
+    <p class="page-subtitle fade-up fade-up-3">Everything Lilian has always wanted to say — written down at last.</p>
+  </div>
+</div>
+
+<div class="letter-bg">
+  <div class="letter-container">
+
+    <div class="letter-paper">
+      <span class="letter-openquote">&ldquo;</span>
+
+      <p class="letter-date">March 2025</p>
+
+      <p class="letter-greeting">Dear Pumpkin</p>
+
+      <div class="letter-body">
+        <p>You replied to a Facebook post. A simple reply. And out of everyone who responded — I picked you. Because something about you just felt right. I didn't know it then, but I was picking a sister.</p>
+
+        <p>I remember move-in day. We were both broke. But we put what little we had together to buy food, and that small thing — that willingness to share even when there wasn't much — that was the beginning of everything.</p>
+
+        <p>A few weeks in, we found out we came from the same village. Out of an entire city. I think about that a lot. We were always supposed to find each other.</p>
+
+        <p>Then came the haunted house. You decided you were not staying — and you made it crystal clear: "I am not leaving you behind." You packed up and we moved together. That moment told me everything I needed to know about the kind of person you are.</p>
+
+        <p>October 2023. No food. No transport money. Walking to school every day. Eating once a week at Tlotlo's place. And somehow — Ellen, somehow — we were always happy. I always felt safe. I always felt like I had a sister. I have thought about that many times since. How it is possible to have so little and feel so full. I think the answer is you.</p>
+
+        <p>December that year — going home together. Going out together. It was my first time having that much fun during the festive season. You made it feel like the first time for everything.</p>
+
+        <p>When you moved out in April(o ya monneng diye?) — I was scared. I thought the distance would change things. It didn't change a single thing. We kept visiting. We kept doing sleepovers. You were still my first call for everything — happy, sad, angry, scared. Still are.</p>
+
+        <p>You were there for my dad's tombstone unveiling. You didn't have to be. You just showed up. That is when I knew — beyond any doubt — that you are not just my best friend. You are family.</p>
+
+        <p>I watched you graduate and become a Registered Nurse, and I was so proud I could barely speak. The girl who walked to school in October. The girl who is now changing lives every day. I am proud, Pumpkin</p>
+
+        <p>Through my mental health battles and the hard days, you have sat with me. You have encouraged me to believe in myself when I couldn't find it alone. You have told me I am capable — over and over — until some part of me started to believe it. That has mattered more than you will ever fully know.</p>
+
+        <p>I am still in my degree. It is hard. Some days I am behind. But I think of you — what you pushed through, what you became — and I keep going.</p>
+
+        <p>One day soon, we will be sitting at a full table. Full stomachs. Full lives. And we will laugh — really laugh — about October 2023. About the haunted house. About walking to school. About empty stomachs and still being happy. We are both waiting for our breakthroughs. And when they come, I want to celebrate with you.</p>
+
+        <p>This website is my way of saying it clearly, permanently, where the whole world can read it: I see you. I love you. I am so glad it was you who replied.</p>
+      </div>
+
+      <p class="letter-sign-off">With all my love, always —</p>
+      <p class="letter-signature">Lilian <span>🌻</span></p>
+
+      <div class="letter-ps">
+        <strong>P.S.</strong> — Doja, Nicki and Cardi concerts are non-negotiable. We are getting those tickets. That is a promise.
+      </div>
+    </div>
+
+    <!-- MEMORY NOTES -->
+    <div class="memories-strip">
+      <div class="memory-note">
+        <p>"I am not leaving you behind."</p>
+        <p class="memory-note-date">September 2023 · the haunted house</p>
+      </div>
+      <div class="memory-note">
+        <p>"We walked to school every day and somehow we were always happy."</p>
+        <p class="memory-note-date">October 2023 · the best hard times</p>
+      </div>
+      <div class="memory-note">
+        <p>"It was my first time having that much fun."</p>
+        <p class="memory-note-date">December 2023 · festive season</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <p class="footer-logo">Lilian & Ellen</p>
+  <nav class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="our-story.html">Our Story</a>
+    <a href="journey.html">Journey</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="proud.html">Proud of Us</a>
+    <a href="bucket-list.html">Bucket List</a>
+    <a href="letter.html">Letter</a>
+  </nav>
+  <p class="footer-sub">August 2023 — forever · from a Facebook post to a sisterhood</p>
+  <p class="footer-hearts">✦ ✦ ✦</p>
+</footer>
+
+<script src="nav.js"></script>
+</body>
+</html>

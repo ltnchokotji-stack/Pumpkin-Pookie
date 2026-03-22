@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Story — Lilian & Ellen</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .story-section { background: var(--warm-white); }
+    .story-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3.5rem; align-items: start; margin-top: 2.5rem;
+    }
+    .story-section-2 { background: var(--cream); }
+    .story-section-2 .story-grid { direction: rtl; }
+    .story-section-2 .story-grid > * { direction: ltr; }
+
+    .origin-card {
+      background: var(--gold-pale); border: 1px solid var(--gold-light);
+      border-radius: 2px 24px 2px 24px; padding: 2rem; margin-top: 2rem;
+    }
+    .origin-card-title {
+      font-family: 'Playfair Display', serif; font-size: 1rem;
+      color: var(--brown); margin-bottom: 0.6rem;
+    }
+    .origin-card p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.75; }
+
+    .village-banner {
+      background: var(--brown); padding: 3.5rem 3rem; text-align: center;
+    }
+    .village-banner p {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      color: var(--gold-light); line-height: 1.55; max-width: 620px; margin: 0 auto;
+    }
+
+    .what-she-is { background: var(--warm-white); }
+    .traits-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1.25rem; margin-top: 2.5rem;
+    }
+    .trait-card {
+      background: var(--cream); border: 1px solid var(--gold-pale);
+      border-radius: 4px 18px 4px 18px; padding: 1.5rem;
+    }
+    .trait-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .trait-title {
+      font-family: 'Playfair Display', serif; font-size: 0.95rem;
+      color: var(--brown); margin-bottom: 0.4rem;
+    }
+    .trait-desc { font-size: 0.85rem; color: var(--brown-light); line-height: 1.65; }
+
+    @media(max-width:768px){
+      .story-grid { grid-template-columns: 1fr; }
+      .story-section-2 .story-grid { direction: ltr; }
+      .traits-grid { grid-template-columns: 1fr 1fr; }
+      .village-banner { padding: 3rem 1.25rem; }
+    }
+    @media(max-width:480px){ .traits-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Lilian & Ellen</a>
+  <button class="nav-toggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="our-story.html">Our Story</a></li>
+    <li><a href="journey.html">Journey</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="proud.html">Proud of Us</a></li>
+    <li><a href="bucket-list.html">Bucket List</a></li>
+    <li><a href="letter.html">Letter</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg">story</div>
+  <div class="page-hero-content">
+    <p class="page-eyebrow fade-up fade-up-1">Chapter 01</p>
+    <h1 class="page-title fade-up fade-up-2">Our <em>Story.</em></h1>
+    <p class="page-subtitle fade-up fade-up-3">She wasn't just a roommate reply. She was meant to find me.</p>
+  </div>
+</div>
+
+<!-- HOW IT STARTED -->
+<section class="story-section">
+  <div class="container">
+    <p class="section-label">how it all began</p>
+    <h2 class="section-title">A Facebook post<br><em>that changed everything.</em></h2>
+    <div>
+      <p class="body-text">In August 2023, Lilian posted on Facebook looking for a roommate. It was a simple post — but the right person saw it.</p>
+      <p class="body-text">Many people replied. But one reply stood out. Ellen. Beautiful, warm, and somehow just different from everyone else who had responded.</p>
+      <div class="highlight-box">
+        <p>"From all the people who replied, I picked her. She was just beautiful and seemed so down to earth."</p>
+      </div>
+      <p class="body-text">What started as a practical arrangement — two people splitting rent in a new city — was quietly becoming something neither of them had planned for.</p>
+      <div class="origin-card">
+        <h4 class="origin-card-title">Move-in day</h4>
+        <p>They were both broke. But they pooled what little they had to buy food together. That small act — that willingness to share even when there wasn't much to share — was the very first act of us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VILLAGE -->
+<div class="village-banner">
+  <p>"A few weeks in, we discovered we came from the same home village. Out of an entire city — we had found each other. That's not luck. That's something else entirely."</p>
+</div>
+
+<!-- THE BOND -->
+<section class="story-section-2">
+  <div class="container">
+    <p class="section-label">the bond that grew</p>
+    <h2 class="section-title">We never decided<br><em>to become best friends.</em></h2>
+    <div>
+      <p class="body-text">Neither of them can pinpoint the exact moment it happened. The bond just grew — quietly, steadily, the way real things do. Until one day they found themselves calling each other bestie without even thinking about it.</p>
+      <p class="body-text">It grew through hard months. Through October 2023 — no food money, no transport money, walking to school, eating once a week at a friend's place. And being somehow, inexplicably, always happy.</p>
+      <div class="highlight-box">
+        <p>"I felt safe. I felt like I had a sister. I still don't know when exactly it happened — the bond just grew."</p>
+      </div>
+      <p class="body-text">Even after Ellen moved out to be with her love in April 2024, the friendship didn't skip a beat. Sleepovers. Visits. Late-night calls. Ellen showed up for dad's tombstone unveiling. She sits with Lilian through mental health battles and tells her to believe in herself on the days she can't.</p>
+      <p class="body-text">That's not a roommate anymore. That's family.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT SHE IS -->
+<section class="what-she-is">
+  <div class="container">
+    <p class="section-label">what Ellen means to me</p>
+    <h2 class="section-title">She is<br><em>everything.</em></h2>
+    <div class="traits-grid">
+      <div class="trait-card">
+        <div class="trait-icon">🏠</div>
+        <h4 class="trait-title">She is safety</h4>
+        <p class="trait-desc">Even in the hardest months — broke, hungry, walking to school — Lilian always felt safe. Because Ellen was there.</p>
+      </div>
+      <div class="trait-card">
+        <div class="trait-icon">🪞</div>
+        <h4 class="trait-title">She is my mirror</h4>
+        <p class="trait-desc">Ellen believes in Lilian even when Lilian doesn't believe in herself. She sees the best version and refuses to let go of it.</p>
+      </div>
+      <div class="trait-card">
+        <div class="trait-icon">🫂</div>
+        <h4 class="trait-title">She is my sister</h4>
+        <p class="trait-desc">No one decided this. It just happened. The bond grew quietly until one day — she was simply family.</p>
+      </div>
+      <div class="trait-card">
+        <div class="trait-icon">📞</div>
+        <h4 class="trait-title">She is my first call</h4>
+        <p class="trait-desc">Happy, sad, angry — Ellen is who Lilian calls. And Lilian is who Ellen calls. That kind of trust is earned slowly and kept forever.</p>
+      </div>
+      <div class="trait-card">
+        <div class="trait-icon">💛</div>
+        <h4 class="trait-title">She shows up</h4>
+        <p class="trait-desc">She was there for dad's tombstone unveiling. Not because she had to be — because that is simply who she is.</p>
+      </div>
+      <div class="trait-card">
+        <div class="trait-icon">🌱</div>
+        <h4 class="trait-title">She helps me grow</h4>
+        <p class="trait-desc">Through mental health battles and the hard days, Ellen encourages Lilian to believe in herself. She doesn't just love you — she champions you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-logo">Lilian & Ellen</p>
+  <nav class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="our-story.html">Our Story</a>
+    <a href="journey.html">Journey</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="proud.html">Proud of Us</a>
+    <a href="bucket-list.html">Bucket List</a>
+    <a href="letter.html">Letter</a>
+  </nav>
+  <p class="footer-sub">August 2023 — forever · from a Facebook post to a sisterhood</p>
+  <p class="footer-hearts">✦ ✦ ✦</p>
+</footer>
+
+<script src="nav.js"></script>
+</body>
+</html>

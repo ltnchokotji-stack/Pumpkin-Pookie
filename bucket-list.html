@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bucket List — Lilian & Ellen</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .bucket-section { background: var(--warm-white); }
+    .bucket-intro {
+      font-size: 1rem; font-style: italic; color: var(--ink-soft);
+      line-height: 1.85; max-width: 580px; margin-bottom: 3rem;
+    }
+
+    .bucket-category { margin-bottom: 3.5rem; }
+    .bucket-cat-label {
+      font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem; padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--gold-pale);
+    }
+    .bucket-items { display: flex; flex-direction: column; gap: 0.75rem; }
+    .bucket-item {
+      display: flex; gap: 1.25rem; align-items: flex-start;
+      padding: 1.25rem 1.5rem;
+      background: var(--cream); border: 1px solid var(--gold-pale);
+      border-radius: 2px 14px 2px 14px;
+      transition: border-color 0.25s, background 0.25s;
+      cursor: default;
+    }
+    .bucket-item:hover { border-color: var(--gold-light); background: var(--gold-pale); }
+    .bucket-item.done {
+      background: var(--warm-white); border-color: var(--gold-light);
+      opacity: 0.85;
+    }
+    .check {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; margin-top: 2px;
+      border: 1.5px solid var(--gold-light);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .check.ticked {
+      background: var(--gold); border-color: var(--gold);
+      font-size: 0.75rem; color: var(--warm-white);
+    }
+    .bucket-text h4 {
+      font-family: 'Playfair Display', serif; font-size: 1rem;
+      color: var(--brown); margin-bottom: 0.25rem;
+    }
+    .bucket-text p { font-size: 0.85rem; color: var(--brown-light); line-height: 1.65; }
+    .bucket-item.done .bucket-text h4 { text-decoration: line-through; text-decoration-color: var(--gold-light); }
+
+    /* CONCERTS SPECIAL SECTION */
+    .concerts-section { background: var(--ink); padding: 5rem 3rem; }
+    .concerts-section .section-label { color: var(--gold-light); }
+    .concerts-section .section-title { color: var(--cream); }
+    .concerts-section .section-title em { color: var(--gold-light); }
+    .concerts-sub {
+      font-size: 0.95rem; font-style: italic; color: var(--brown-pale);
+      margin-bottom: 2.5rem; line-height: 1.8;
+    }
+    .concerts-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 1.25rem;
+    }
+    .concert-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(200,150,62,0.25);
+      border-radius: 2px 18px 2px 18px; padding: 1.75rem;
+      text-align: center; transition: border-color 0.3s, background 0.3s;
+    }
+    .concert-card:hover {
+      border-color: rgba(200,150,62,0.6);
+      background: rgba(200,150,62,0.06);
+    }
+    .concert-artist {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 1.4rem; color: var(--gold-light); margin-bottom: 0.5rem;
+    }
+    .concert-desc { font-size: 0.82rem; color: var(--brown-pale); line-height: 1.65; }
+    .concert-energy {
+      margin-top: 1rem; font-size: 0.7rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold);
+    }
+
+    /* BREAKTHROUGH BAND */
+    .breakthrough-band {
+      background: linear-gradient(160deg, #EDD9A8 0%, #E8C07A 100%);
+      padding: 5.5rem 3rem; text-align: center;
+    }
+    .breakthrough-q {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: clamp(1.3rem,3vw,2rem); color: var(--brown);
+      line-height: 1.55; max-width: 680px; margin: 0 auto 1.25rem;
+      position: relative;
+    }
+    .breakthrough-q::before {
+      content: '\201C'; font-size: 5rem; color: rgba(107,74,42,0.15);
+      position: absolute; top: -1.5rem; left: -1.25rem;
+      line-height: 1; font-style: normal;
+    }
+    .breakthrough-attr {
+      font-size: 0.78rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--brown-light);
+    }
+
+    @media(max-width:768px){
+      .concerts-grid { grid-template-columns: 1fr; }
+      .concerts-section { padding: 3.5rem 1.25rem; }
+      .breakthrough-band { padding: 3.5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Lilian & Ellen</a>
+  <button class="nav-toggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="our-story.html">Our Story</a></li>
+    <li><a href="journey.html">Journey</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="proud.html">Proud of Us</a></li>
+    <li><a href="bucket-list.html">Bucket List</a></li>
+    <li><a href="letter.html">Letter</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-bg">dreams</div>
+  <div class="page-hero-content">
+    <p class="page-eyebrow fade-up fade-up-1">Chapter 05</p>
+    <h1 class="page-title fade-up fade-up-2">Bucket <em>List.</em></h1>
+    <p class="page-subtitle fade-up fade-up-3">The breakthroughs are coming. This is how we're celebrating.</p>
+  </div>
+</div>
+
+<section class="bucket-section">
+  <div class="container">
+    <p class="section-label">our list</p>
+    <h2 class="section-title">Things we're<br><em>going to do.</em></h2>
+    <p class="bucket-intro">We walked to school. We slept on empty stomachs. And one day soon — we will be sitting at a full table, living every one of these.</p>
+
+    <!-- TRAVEL -->
+    <div class="bucket-category">
+      <p class="bucket-cat-label">Travel</p>
+      <div class="bucket-items">
+        <div class="bucket-item">
+          <div class="check"></div>
+          <div class="bucket-text">
+            <h4>Travel the world together</h4>
+            <p>Different countries, different cultures, different skies — but always the same two of us causing chaos everywhere we land. No specific destination required. All of them.</p>
+          </div>
+        </div>
+        <div class="bucket-item">
+          <div class="check"></div>
+          <div class="bucket-text">
+            <h4>Road trip — just us</h4>
+            <p>Windows down, our playlist on, no strict itinerary. Just driving and talking and laughing the whole way.</p>
+          </div>
+        </div>
+        <div class="bucket-item">
+          <div class="check"></div>
+          <div class="bucket-text">
+            <h4>International trip together</h4>
+            <p>First passport stamp together. First foreign city. First time being tourists in a place neither of us has been.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MILESTONES -->
+    <div class="bucket-category">
+      <p class="bucket-cat-label">Milestones</p>
+      <div class="bucket-items">
+        <div class="bucket-item done">
+          <div class="check ticked">✓</div>
+          <div class="bucket-text">
+            <h4>Attend Ellen's graduation</h4>
+            <p>Done. Witnessed. Cried proud tears. Registered Nurse Ellen has officially entered the world. 🎓</p>
+          </div>
+        </div>
+        <div class="bucket-item">
+          <div class="check"></div>
+          <div class="bucket-text">
+            <h4>Lilian's graduation day</h4>
+            <p>Coming. Ellen will be in that crowd — screaming the loudest, proudest person in the room. Non-negotiable.</p>
+          </div>
+        </div>
+        <div class="bucket-item">
+          <div class="check"></div>
+          <div class="bucket-text">
+            <h4>Celebrate our breakthroughs</h4>
+            <p>The dinner where we tell the table how we used to sleep on empty stomachs — and laugh about it together over the finest meal we've ever had.</p>
+          </div>
+        </div>
+        <div class="bucket-item">
+          <div class="check"></div>
+          <div class="bucket-text">
+            <h4>Be there for every big life moment — always</h4>
+            <p>Whatever comes next for each of us. We show up. That's the pact.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPERIENCES -->
+    <div class="bucket-category">
+      <p class="bucket-cat-label">Life experiences</p>
+      <div class="bucket-items">
+        <div class="bucket-item">
+          <div class="check"></div>
+          <div class="bucket-text">
+            <h4>A weekend of doing absolutely nothing</h4>
+            <p>No plans. No obligations. Just two beds pushed together, good food, terrible films, and a whole lot of talking.</p>
+          </div>
+        </div>
+        <div class="bucket-item">
+          <div class="check"></div>
+          <div class="bucket-text">
+            <h4>Grow old and still be each other's person</h4>
+            <p>Decades from now. Still the first call. Still laughing about October 2023 and the haunted house. Always.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONCERTS SECTION -->
+<section class="concerts-section">
+  <div class="container">
+    <p class="section-label">concert bucket list</p>
+    <h2 class="section-title">We will be<br><em>front and centre.</em></h2>
+    <p class="concerts-sub">The breakthroughs are coming. And when they do — we are getting tickets. All of them.</p>
+    <div class="concerts-grid">
+      <div class="concert-card">
+        <div class="concert-artist">Doja Cat</div>
+        <p class="concert-desc">We will sing every single word. We will not be calm. We will not apologise.</p>
+        <p class="concert-energy">high energy · non-negotiable</p>
+      </div>
+      <div class="concert-card">
+        <div class="concert-artist">Nicki Minaj</div>
+        <p class="concert-desc">Pink Friday energy in person. We have been waiting for this our entire lives.</p>
+        <p class="concert-energy">iconic · dream concert</p>
+      </div>
+      <div class="concert-card">
+        <div class="concert-artist">Cardi B</div>
+        <p class="concert-desc">We already know every lyric. We will scream them all. There will be no chill.</p>
+        <p class="concert-energy">loud · proud · ready</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DREAM CARS -->
+<section style="background: var(--cream); padding: 5rem 3rem;">
+  <div class="section-inner" style="max-width: 900px; margin: 0 auto; text-align: center;">
+    <p class="section-label">when the breakthroughs come</p>
+    <h2 class="section-title">Our dream <em>cars.</em></h2>
+    <p style="font-family: 'Lora', serif; color: var(--brown-mid); max-width: 500px; margin: 0 auto 3.5rem;">
+      Not if. When. We've already picked them out.
+    </p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 700px; margin: 0 auto;">
+
+      <div style="background: var(--warm-white); border: 1.5px solid var(--gold-light); padding: 2.5rem 2rem; border-radius: 2px; text-align: center;">
+        <p style="font-family: 'Lora', serif; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem;">Ellen's</p>
+        <p style="font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--ink); line-height: 1.2; margin-bottom: 0.5rem;">Mercedes<br><em>A45</em></p>
+        <p style="font-family: 'Lora', serif; font-size: 0.85rem; color: var(--brown-mid); margin-top: 1rem;">She's always had taste. This car knows it too.</p>
+      </div>
+
+      <div style="background: var(--warm-white); border: 1.5px solid var(--gold-light); padding: 2.5rem 2rem; border-radius: 2px; text-align: center;">
+        <p style="font-family: 'Lora', serif; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem;">Lilian's</p>
+        <p style="font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--ink); line-height: 1.2; margin-bottom: 0.5rem;">Golf<br><em>R32</em></p>
+        <p style="font-family: 'Lora', serif; font-size: 0.85rem; color: var(--brown-mid); margin-top: 1rem;">Classic. Iconic. Exactly her.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BREAKTHROUGH -->
+<div class="breakthrough-band">
+  <p class="breakthrough-q">We are both waiting for our breakthroughs — so we can tell the world how we used to sleep on empty stomachs.</p>
+  <p class="breakthrough-attr">— Lilian & Ellen · the girls who made it</p>
+</div>
+
+<footer>
+  <p class="footer-logo">Lilian & Ellen</p>
+  <nav class="footer-links">
+    <a href="index.html">Home</a>
+    <a href="our-story.html">Our Story</a>
+    <a href="journey.html">Journey</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="proud.html">Proud of Us</a>
+    <a href="bucket-list.html">Bucket List</a>
+    <a href="letter.html">Letter</a>
+  </nav>
+  <p class="footer-sub">August 2023 — forever · from a Facebook post to a sisterhood</p>
+  <p class="footer-hearts">✦ ✦ ✦</p>
+</footer>
+
+<script src="nav.js"></script>
+</body>
+</html>
